@@ -18,3 +18,14 @@
 - 컴퓨터 네트워크에서 프로세스간 통신을 위한 논리적인 엔드포인트를 나타낸다.
 - 각 포트는 고유한 번호를 가지며 **HTTP는 80포트, HTTPS는 443번 포트**를 사용한다.
 
+---
+# HTTP VS HTTPS
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/b41fd72d-e5db-45b6-842b-c21f04d308b0)
+- HTTP의 경우에는 평문으로 암호화되지 않은 중요한 정보를 전달하게 된다.
+
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/2a0b4bf8-488e-4c9b-b406-c1169820847e)
+- 반면 HTTPS의 경우 암호화된 정보를 전달해 비정상적인 사용자가 정보를 가로채더라도 데이터를 읽을 수 없음.
+
+
+# 출처
+[우아한테크코스 데코톡](https://www.youtube.com/watch?v=KpyzbEFYE_E&list=PLgXGHBqgT2TvpJ_p9L_yZKPifgdBOzdVH&index=54)
