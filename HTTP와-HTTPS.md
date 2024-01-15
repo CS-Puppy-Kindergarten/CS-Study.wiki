@@ -1,3 +1,14 @@
+# 질문 리스트
+1. Http와 Https 통신 방식의 차이에 대해 설명해주세요.
+
+2. HTTP 프로토콜에 대해 설명해주세요.
+
+3. 무상태와 비연결성에 대해 설명해주세요.
+
+
+
+# 개념 설명 
+
 ## HTTP (HyperText Transfer Protocol)
 - 서버-클라이언트 메세지 교환 프로토콜
 - WWW(World Wide Web)에서 정보를 주고받기 위한 표준 프로토콜.
@@ -63,10 +74,10 @@
 
 
 
-# HTTPS
+## HTTPS
 - HTTP의 보안 버전으로써 데이터의 안전한 전송을 보장하기 위해 SSL(보안 소켓 계층)또는 TLS(전송 계층 보안) 프로토콜을 사용한다.
 
-# HTTP VS HTTPS
+## HTTP VS HTTPS
 ![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/b41fd72d-e5db-45b6-842b-c21f04d308b0)
 - HTTP의 경우에는 평문으로 암호화되지 않은 중요한 정보를 전달하게 된다.
 
@@ -92,7 +103,7 @@ SSL(구버전) - TLS(신버전)
 - 무조건적으로 암호화를 하는 것이 좋은 것이 아니다. 하나의 계층을 더 거치기 때문에 그만큼 비용이 발생하게 된다.
 
 
-# HTTPS의 사용 이유
+## HTTPS의 사용 이유
 1. 데이터 **기밀성** (어떻게 암호화 할 것인가?)
 2. 데이터 **무결성** (조작되지 않았음을 어떻게 알 수 있는가?)
 3. 통신 **상대 인증** (상대를 신뢰할 수 있는가?)
@@ -120,11 +131,11 @@ SSL(구버전) - TLS(신버전)
 
 ## 3. 통신 상대 인증
 - 통신 상대를 확인하지 않는다면 비정상적인 서버를 구별할 수 없다.
-- 데이터를 전송할때 클라이언트가 단순히 암호화된 메세지를 보낸다 하더라도 메세지를 받는 상대가 
+- 데이터를 전송할 때 클라이언트가 단순히 암호화된 메세지를 보낸다 하더라도 메세지를 받는 상대가 
 비정상적인 서버라면 문제가 발생함.
 - 때문에 인증기관(Certificate Authority)를 도입해서 인증 서버가 서버와 클라이언트 간 확인 작업을 할 수 있게 해준다.
 
 # 출처
-[우아한테크코스 데코톡](https://www.youtube.com/watch?v=KpyzbEFYE_E&list=PLgXGHBqgT2TvpJ_p9L_yZKPifgdBOzdVH&index=54)
-[우테코 헌치, 써머의 HTTP](https://www.youtube.com/watch?v=IjxkKQvn8Bc)
-[백엔드-로드맵-HTTP는-무엇일까요](https://inpa.tistory.com/entry/HTTP-%F0%9F%8C%90-%EB%B0%B1%EC%97%94%EB%93%9C-%EB%A1%9C%EB%93%9C%EB%A7%B5-HTTP%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C%EC%9A%94)
+[우아한테크코스 데코톡](https://www.youtube.com/watch?v=KpyzbEFYE_E&list=PLgXGHBqgT2TvpJ_p9L_yZKPifgdBOzdVH&index=54)    
+[우테코 헌치, 써머의 HTTP](https://www.youtube.com/watch?v=IjxkKQvn8Bc)    
+[백엔드-로드맵-HTTP는-무엇일까요](https://inpa.tistory.com/entry/HTTP-%F0%9F%8C%90-%EB%B0%B1%EC%97%94%EB%93%9C-%EB%A1%9C%EB%93%9C%EB%A7%B5-HTTP%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C%EC%9A%94)   
