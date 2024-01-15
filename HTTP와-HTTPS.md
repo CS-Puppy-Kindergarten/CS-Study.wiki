@@ -1,9 +1,10 @@
 ## HTTP (HyperText Transfer Protocol)
+- 서버-클라이언트 메세지 교환 프로토콜
 - WWW(World Wide Web)에서 정보를 주고받기 위한 표준 프로토콜.
 - html과 같은 하이퍼미디어 문자 전송을 위해 이용되는 응용프로그램 계층 프로토콜의 하나로, 인터넷 상에서 클라이언트와 서버가 데이터를 주고 받는 일종의 규약이다. 
 
-## HTTPS
-- HTTP의 보안 버전으로써 데이터의 안전한 전송을 보장하기 위해 SSL(보안 소켓 계층)또는 TLS(전송 계층 보안) 프로토콜을 사용한다.
+### 프로토콜??
+- 서로 **다른 하드웨어** 기기간 데이터 **통신**규약
 
 ### Request (요청)
 - 클라이언트가 서버에 자원을 요청하는 행위
@@ -17,6 +18,53 @@
 ### Port
 - 컴퓨터 네트워크에서 프로세스간 통신을 위한 논리적인 엔드포인트를 나타낸다.
 - 각 포트는 고유한 번호를 가지며 **HTTP는 80포트, HTTPS는 443번 포트**를 사용한다.
+
+## HTTP 프로토콜 특성
+### 1. Stateless
+- HTTP 통신은 과거의 정보를 남기지 않고 새로운 요청을 보낼 때마다 새로운 응답을 보내게 된다.
+- 그렇다면 상태를 저장하고 싶다면 어떻게 하는가??
+> 쿠키   
+> 세션   
+> 스토리지(로컬, 세션)   
+
+
+### 2. URI를 사용해 리소스 식별
+- URI(Uniform Resource Identifier)는 쉽게 생각하면 서버의 리소스를 식별하는 식별자를 뜻하는데 한마디로 서버상에 있는 리소스들을 위치와 상관없이 식별할 수 있게 하는 개념이다.
+- 우리가 흔히 아는 URL(Uniform Resource Locator)의 경우 URI의 하위 개념으로써 리소스들의 위치 정보를 뜻한다.
+- 주소?? 식별자?? 솔직히 두 용어의 차이점을 크게 모를 것이다.
+> URI: 주소에 식별자가 있으면 URI   
+> URL: 리소스 위치까지만 나타낸다면 URL   
+
+> - https://hstory0208.tistory.com/category     
+> -> 위 경로는 리소스의 **실제 위치**를 나타내므로**URL**이다   
+
+> - https://hstory0208.tistory.com/category/12
+> -> 위 경로는 경로 뒤에 12라는 식별자가 붙음으로써 ../category라는 URL을 포함한 URI이다.
+
+> - https://hstory0208.tistory.com/category?page=12   
+> -> 위 경로도 마찬가지로 URL의 뒤에 쿼리(?page=12)가 붙어있으므로 URL을 포함한 URI가 된다.
+
+> 이때 URL은 URI의 하위 개념이기 때문에 위 경로가 URI이지만 URL은 될 수 없다.  
+
+### 3. 서버 클라이언트 구조
+- 가장 잘 알고 있는 내용으로써 HTTP 통신은 서버-클라이언트 구조를 가지고 있어 클라이언트가 서버로 요청(request)를 보내면 서버는 그에 맞는 응답(response)을 보내준다.
+
+
+### 4. 지속 연결 (<- 비연결성 : Connectionless)
+<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/bfc33296-80bd-446b-b5f8-46772b1ce9ee" width=60% />
+
+- HTTP 1.0에서는 HTTP가 기본적으로 연결을 유지하지 않는 모델로 사용이 됐다.
+- 이때 연결을 유지하지 않는 다는 것은 요청을 보낸 다음 기다리지 않고 그냥 응답이 오면 그런가보다 하는 것
+- 하지만 트래픽이 많고 큰 규모의 서비스를 운영할 때 비연결성의 한계가 보이기 때문에 지속연결 모델로 바뀌게 됨
+<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/2fc0fb16-fdf0-44b9-b34f-662becfd192a" width=60% />
+
+- 지속 연결 모델이 되면서 HTTP 통신에서 연결을 기다리는 형태로 변경됨
+- 3-way-handshake가 추가됨(TCP/IP연결을 위함)
+
+
+
+# HTTPS
+- HTTP의 보안 버전으로써 데이터의 안전한 전송을 보장하기 위해 SSL(보안 소켓 계층)또는 TLS(전송 계층 보안) 프로토콜을 사용한다.
 
 # HTTP VS HTTPS
 ![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/b41fd72d-e5db-45b6-842b-c21f04d308b0)
@@ -78,5 +126,5 @@ SSL(구버전) - TLS(신버전)
 
 # 출처
 [우아한테크코스 데코톡](https://www.youtube.com/watch?v=KpyzbEFYE_E&list=PLgXGHBqgT2TvpJ_p9L_yZKPifgdBOzdVH&index=54)
-
+[우테코 헌치, 써머의 HTTP](https://www.youtube.com/watch?v=IjxkKQvn8Bc)
 [백엔드-로드맵-HTTP는-무엇일까요](https://inpa.tistory.com/entry/HTTP-%F0%9F%8C%90-%EB%B0%B1%EC%97%94%EB%93%9C-%EB%A1%9C%EB%93%9C%EB%A7%B5-HTTP%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C%EC%9A%94)
