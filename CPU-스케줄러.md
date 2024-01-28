@@ -49,8 +49,50 @@
 우선순위 = (대기시간 + 처리시간) / 처리시간
 - P1이 끝난 이후 P2와 P3의 비용을 계산해서 전체 우선순위가 큰 P2를 할당하게 됨
 
+- aging 기법: 기아 현상을 해결하기 위한 기법으로 오랫동안 기다린 프로세스에게 기다린 시간에 비례하여 우선순위를 높여주는 기법
+
+
+- 하지만 SJF와 HRN 방식은 현실적으로 프로세스마다 CPU 처리 시간이 얼마나 걸릴지 알 수 있는 방법이 없기 때문에 사용하기 어렵다.(SRT도 마찬가지)
+
 
 # 💙 선점 알고리즘
 ## Round Robin
-- 한 프로세스가 **할당 받은 시간(time slice)**동안 작업을 하다가 작업을 완료하지 못하면 대기 큐의 맨 뒤로 가서 자기 차례를 기다리는 선정형 scheduling 기법
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/e08e9ec2-fd82-4fa1-a0a8-894d34ba127e)
 
+- 한 프로세스가 **할당 받은 시간(time slice)**동안 작업을 하다가 작업을 완료하지 못하면 대기 큐의 맨 뒤로 가서 자기 차례를 기다리는 선정형 scheduling 기법
+- 모든 프로세스가 최초 응답 시간을 빠르게 보장받을 수 있다는 장점이 있다.
+- 적당한 Time slice를 찾는게 중요함
+  - 만약 time slice가 크면 콘보이 효과 동일하게 발생
+  - 작으면 잦은 Context switching발생
+
+
+## SRT (Shortest Remaining Time)
+- SJF에 선점형 scheduling을 혼합한 방식이다.
+- CPU를 점유중인 프로세스보다 남은 **CPU 처리 시간이 짧은 프로세스**가 Ready Queue에 들어올 경우 새로운 프로세스가 **CPU를 점유**할 수 있다.
+- 평균 대기시간이 가장 짧은 알고리즘이지만 잦은 Context Switching이 일어나 오버헤드가 커진다.
+- 때문에 starvation 현상이 더 심각하게 발생할 수 있음
+
+
+## Multi-Level Feedback Queue
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/656fb801-e92d-45ae-bb32-9e33d8ca67d5)
+
+- 여러 개의 waiting queue를 두고 각 Queue에 우선순위를 부여해 우선순위가 높은 Queue에 있는 프로세스에게 CPU를 할당하는 방식
+
+### 동작 방식
+> 1. 우선순위가 높은 Queue에 있는 프로세스가 먼저 식행된다.
+> 2. 우선순위가 같은 Queue 내부에서는 Round Robin 방식을 이용한다.
+> 3. 프로세스는 맨 처음 우선순위가 가장 높은 Queue로 진입한다.
+> 4. 프로세스가 주어진 CPU time slice를 모두 소진하면 한 단계 낮은 Queue로 이동한다.
+> 5. 프로세스가 time slice안에 CPU를 양도하면 현재 Queue에 그대로 있는다.
+
+### Multi-Level Queue
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/1263c8fd-f579-48f4-94e3-bcff3f641afd)
+
+- 프로세스를 어떤 프로세스냐에 따라 여러 종류의 그룹으로 나누고 그룹마다 Queue를 두는 방식이다. 한마디로 여러개의 Ready Queue를 사용하는 방식
+- 우선순위가 높은 큐에 먼저 CPU가 할당되고 해당 큐의 모든 프로세스가 처리 되어야 다음 큐가 실행된다.
+- 한번 큐에 들어가면 **다른 큐로 이동할 수 없다**
+
+
+
+
+[CPU 스케줄러 전략](https://aeroej.tistory.com/143)
