@@ -129,3 +129,5 @@
 
 
 [CPU 스케줄러 전략](https://aeroej.tistory.com/143)
+[직무 면접 대비 운영체제 면접 예상 질문](https://minhamina.tistory.com/235)
+[10분 테코톡 레오, 하디의 Process Scheduling](https://www.youtube.com/watch?v=Bf2YAyFbreI)
