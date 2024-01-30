@@ -71,7 +71,7 @@
 ## Round Robin
 ![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/e08e9ec2-fd82-4fa1-a0a8-894d34ba127e)
 
-- 한 프로세스가 **할당 받은 시간(time slice)**동안 작업을 하다가 작업을 완료하지 못하면 대기 큐의 맨 뒤로 가서 자기 차례를 기다리는 선정형 scheduling 기법
+- 한 프로세스가 **할당 받은 시간(time slice)** 동안 작업을 하다가 작업을 완료하지 못하면 대기 큐의 맨 뒤로 가서 자기 차례를 기다리는 선정형 scheduling 기법
 - 모든 프로세스가 최초 응답 시간을 빠르게 보장받을 수 있다는 장점이 있다.
 - 적당한 Time slice를 찾는게 중요함
   - 만약 time slice가 크면 콘보이 효과 동일하게 발생
