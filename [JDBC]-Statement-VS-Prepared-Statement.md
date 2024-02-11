@@ -47,6 +47,32 @@
     - 주로 DML(delete, update, insert)등의 SQL을 수행할 때 사용한다.
 
 
+### ❓ 그래서 뭐를 사용해야 할까?
+- 속도 면에서 PreparedStatement가 빠르다고 알려져 있다. 이유는 쿼리를 수행하기 전에 이미 쿼리가 컴파일 되어 있으며 반복 수행의 경우 컴파일된 쿼리를 통해 수행이 이루어 지기 때문이다.
+
+#### 컴파일?? <GPT>
+"컴파일 됐다"는 SQL 쿼리가 데이터베이스 시스템 내부에서 실행할 수 있는 형식으로 변환되었다는 것을 의미합니다. SQL 쿼리를 실행하기 위해서는 데이터베이스 시스템이 이를 이해하고 처리할 수 있는 형태로 변환되어야 합니다. 이 변환 과정을 컴파일(compile)이라고 합니다.
+- 한마디로 Statement는 쿼리를 실행할 때마다 매번 SQL 문장을 DB로 보내 컴파일하는데 PreparedStatement는 쿼리는 한번만 보내고 준비상태에서 ?로 되어있는 부분의 데이터만 받아 실행하는 것
+
+static sql : Statement는 보통 변수를 통해 바인딩
+dynamic sql: Prepared statement는 쿼리 자체에 조건이 들어가 바인딩
+
+### 속도 차이
+- 일반적으로 생각하면 dynamic sql은 어차피 파싱 타임은 줄여주지만 하나하나 값을 넣어주는데에서 퍼포먼스가 저하되어 똑같을 것 같다는 생각이 들 수 있다.
+- 하지만 전체적인 성능을 고려하면 시간에서 가장 큰 비중을 차지하는 것은 비즈니스 로직이 아닌 테이블에서 row를 조회하는 과정이고 실제로 SQL문을 파싱하는 시간은 이 시간의 1/10에 불과하다 한다.
+
+### 보안
+- PreparedStatement는 미리 사전에 컴파일이 되어있고 이후 값을 넣을 때는 데이터를 이스케이핑시켜 SQL 쿼리를 오용할 수 있는 문자를 특수문자로 치환해준다.
+``` 
+SELECT * FROM users WHERE username = 'user' AND password = 'password'
+```
+
+- 위와 같이 쿼리가 생성된 상황에서 사용자가 <password' OR '1'='1> 와 같은 입력을 넣는다면 statement는 그 값 그대로 실행을 하지만 Prepared Statement는 이 값을 아래와 같이 매핑시킴
+```
+SELECT * FROM users WHERE password = 'password'' OR ''1''=''1'
+```
+
+
 
 [JDBC란 무엇인가? - Java Database Connectivity](https://ittrue.tistory.com/250)   
 [1학기 내용 복습]
