@@ -22,5 +22,31 @@
 - DB가 달라지더라도 동일한 API를 사용하게 해준다.
 - 자바가 가지는 플랫폼 독립적이라는 특성과 DBMS에 독립적인 특성을 가진다.
 
-[JDBC란 무엇인가? - Java Database Connectivity](https://ittrue.tistory.com/250)
+## Statement VS Prepared Statement
+
+### Statement(Interface)
+
+- SQL문장을 실행하고 그것에 대한 결과 값을 가져오기 위해 사용한다.
+- public boolean **execute**(String sql) throws SQLException
+    - 특별히 SQL문을 구분하지 않고 DML, Query, DDL등을 수행할 수 있다.
+    - 결과가 ResultSet이면 true이고 결과가 DML이거나 특별한 결과가 없으면 false를 return한다.
+- public ResultSet executeQuery(String sql) throws SQLException
+    - Select를 처리할 때 사용한다.
+- public int executeUpdate(String sql) throws SQLException
+    - 주로 DML(delete, update, insert)등의 SQL을 수행할 때 사용한다.
+
+### PreparedStatement(Interface)
+
+- 동일한 SQL 문장이 여러 번 반복적으로 수행될 때 사용하는 객체
+- 대용량의 문자나 바이너리 타입의 데이터(이미지, 사운드)를 저장하기 위해서도 사용될 수 있다.
+- SQL문장이 미리 컴파일 되어 PreparedStatement 객체에 저장된다.
+- 여러번 반복 수행시 clearParameters() 메소드를 이용해 Statememt에 남겨진 값을 초기화
+- public ResultSet executeQuery() throws SQLException
+    - select를 처리할 때 사용
+- public int executeUpdate() throws SQLException
+    - 주로 DML(delete, update, insert)등의 SQL을 수행할 때 사용한다.
+
+
+
+[JDBC란 무엇인가? - Java Database Connectivity](https://ittrue.tistory.com/250)   
 [1학기 내용 복습]
