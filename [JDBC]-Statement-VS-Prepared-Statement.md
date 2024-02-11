@@ -54,8 +54,8 @@
 "컴파일 됐다"는 SQL 쿼리가 데이터베이스 시스템 내부에서 실행할 수 있는 형식으로 변환되었다는 것을 의미합니다. SQL 쿼리를 실행하기 위해서는 데이터베이스 시스템이 이를 이해하고 처리할 수 있는 형태로 변환되어야 합니다. 이 변환 과정을 컴파일(compile)이라고 합니다.
 - 한마디로 Statement는 쿼리를 실행할 때마다 매번 SQL 문장을 DB로 보내 컴파일하는데 PreparedStatement는 쿼리는 한번만 보내고 준비상태에서 ?로 되어있는 부분의 데이터만 받아 실행하는 것
 
-static sql : Statement는 보통 변수를 통해 바인딩
-dynamic sql: Prepared statement는 쿼리 자체에 조건이 들어가 바인딩
+> static sql : Statement는 보통 변수를 통해 바인딩   
+> dynamic sql: Prepared statement는 쿼리 자체에 조건이 들어가 바인딩   
 
 ### 속도 차이
 - 일반적으로 생각하면 dynamic sql은 어차피 파싱 타임은 줄여주지만 하나하나 값을 넣어주는데에서 퍼포먼스가 저하되어 똑같을 것 같다는 생각이 들 수 있다.
@@ -73,6 +73,8 @@ SELECT * FROM users WHERE password = 'password'' OR ''1''=''1'
 ```
 
 
-
+<br />
+<br />
+<br />
 [JDBC란 무엇인가? - Java Database Connectivity](https://ittrue.tistory.com/250)   
 [1학기 내용 복습]
