@@ -75,6 +75,5 @@ SELECT * FROM users WHERE password = 'password'' OR ''1''=''1'
 
 <br />
 <br />
-<br />
-[JDBC란 무엇인가? - Java Database Connectivity](https://ittrue.tistory.com/250)   
-[1학기 내용 복습]
+<br />   
+[JDBC란 무엇인가](https://ittrue.tistory.com/250)
