@@ -12,6 +12,9 @@
 
 - 전체적인 구조를 보면 JDBC는 Java 애플리케이션 내에서 JDBC 드라이버를 통해 DB에 접근하는 방식이다.
 
+![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/0cf0d7b5-042a-42f0-b196-cf594f648c31)
+
+
 ### JDBC 드라이버
 - DB와의 통신을 담당하는 인터페이스
 - Oracle, MySQL등과 같은 DB에 맞는 JDBC 드라이버를 구현하여 제공
