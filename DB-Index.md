@@ -22,7 +22,7 @@ DBMS 의 인덱스는 항상 정렬된 상태를 유지하기 때문에 원하�
 그렇다면 DBMS 는 인덱스를 어떻게 관리하고 있는가
 
 #### Indexed-Sequential
-<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/d4137578-a25a-43c8-bed0-312941656bb7" width=50% />     
+<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/d4137578-a25a-43c8-bed0-312941656bb7" width=70% />     
 <img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/09a5c3c5-b7a9-4f20-9ddd-b3a9e6ff2f83" width=50% />  
 
 - **Dense index** : 특정 컬럼의 모든 레코드를 Search-key로 사용하는 것
@@ -33,12 +33,14 @@ DBMS 의 인덱스는 항상 정렬된 상태를 유지하기 때문에 원하�
 
 #### B+-Tree 인덱스 알고리즘
 
-일반적으로 사용되는 인덱스 알고리즘은 B+-Tree 알고리즘이다. B+-Tree 인덱스는 칼럼의 값을 변형하지 않고(사실 값의 앞부분만 잘라서 관리한다.), 원래의 값을 이용해 인덱싱하는 알고리즘이다.
+<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/38803f90-ff30-41b8-b208-4f613dcd1234" width=70% />     
 
-![image](https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/38803f90-ff30-41b8-b208-4f613dcd1234)
+<img src="https://github.com/CS-Puppy-Kindergarten/CS-Study/assets/111109411/7ede29bd-a055-4246-aec7-c35e103112c0" width=70% />     
 
 - B+ 트리는 위와 같은 구조로 트리가 구성된다
 - 각각의 노드는 N개의 데이터를 연결지어 가질수 있으며 만약 해당 데이터가 N개가 가득 찬 상황에서 새로운 데이터가 입력된다면 해당 데이터를 나눠서 새로운 노드를 생성함
+
+- 인덱스를 구성하면서 각각의 데이터를 위와같이 구성 함으로써 시간 복잡도를 개선한다.
 
 
 #### Hash 인덱스 알고리즘
