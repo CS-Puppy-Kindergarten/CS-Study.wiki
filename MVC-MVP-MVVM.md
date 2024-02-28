@@ -1,0 +1,1 @@
+https://lechros.notion.site/MVC-MVP-MVVM-53f16dd1a44349f9a313c1ad371424c0?pvs=4
